@@ -1,0 +1,7 @@
+2026-11-30 04:57:31 === start fetch ===
+2026-11-30 04:57:31 OK     317393 bytes  https://onemap.cdc.gov/onemapservices/rest/services/EJI/EJI_2024_Data_Service/MapServer/0/query?where=STATEFP%3D%2742%27+AND+COUNTYFP%3D%27101%27&outFields=GEOI
+2026-11-30 04:57:31 saved 408 EJI tracts
+2026-11-30 04:57:32 OK      87448 bytes  https://onemap.cdc.gov/onemapservices/rest/services/SVI/CDC_ATSDR_Social_Vulnerability_Index_2022_USA/MapServer/2/query?where=STCNTY%3D%2742101%27&outFields=FIP
+2026-11-30 04:57:32 saved 408 SVI tracts
+2026-11-30 04:57:32 saved 615 ZCTA-tract pairs
+2026-11-30 04:57:32 === end fetch ===
