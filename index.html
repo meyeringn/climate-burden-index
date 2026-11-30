@@ -30,6 +30,10 @@
 
     html { scroll-behavior: smooth; }
 
+    html, body { overflow-x: clip; }
+    #result-card table th, #result-card table td { padding: 0.55rem 0.75rem 0.55rem 0; vertical-align: middle; }
+    #result-card table th:last-child, #result-card table td:last-child { padding-right: 0; }
+
     body {
       background: var(--bg);
       color: var(--text);
@@ -658,6 +662,23 @@
       to   { transform: translateX(-50%); }
     }
 
+    .ticker-wrapper { position: relative; }
+    .ticker-wrapper:hover .ticker-track,
+    .ticker-wrapper:focus-within .ticker-track,
+    .ticker-wrapper.paused .ticker-track { animation-play-state: paused; }
+    .ticker-toggle {
+      position: absolute; right: 0.5rem; top: 50%; transform: translateY(-50%);
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      font-family: var(--mono); font-size: 0.65rem; padding: 0.25rem 0.6rem; cursor: pointer; z-index: 1;
+    }
+    .ticker-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) {
+      .ticker-track { animation: none; flex-wrap: wrap; white-space: normal; row-gap: 0.5rem; }
+      .ticker-track [aria-hidden="true"] { display: none; }
+      .ticker-toggle { display: none; }
+      .result-card, .bar-fill { animation: none !important; transition: none !important; }
+    }
+
     /* ── RESPONSIVE ── */
     @media (max-width: 768px) {
       h1 { font-size: 4.5rem; }
@@ -689,7 +710,7 @@
     <div class="hero-eyebrow">Open · Reproducible · Built to be used</div>
     <h1>Climate<span>Burden</span>Index</h1>
     <p class="hero-sub">
-      A composite equity score for every U.S. Census tract — measuring not just where climate hazards hit hardest, but who has the fewest resources to survive them.
+      A composite equity score for every census tract in Philadelphia, ranked against every census tract in the U.S. — measuring not just where climate hazards hit hardest, but who has the fewest resources to survive them.
     </p>
     <div class="hero-ctas">
       <a href="#lookup" class="btn btn-primary">Look Up Your Neighborhood</a>
@@ -699,12 +720,12 @@
 
   <div class="hero-stat-strip">
     <div class="stat-item">
-      <span class="stat-number">73K+</span>
-      <span class="stat-label">Census Tracts Scored</span>
+      <span class="stat-number" id="stat-scored">388</span>
+      <span class="stat-label">Philadelphia Tracts Scored</span>
     </div>
     <div class="stat-item">
-      <span class="stat-number">5</span>
-      <span class="stat-label">Federal Data Sources</span>
+      <span class="stat-number" id="stat-compared">82,744</span>
+      <span class="stat-label">U.S. Tracts Compared</span>
     </div>
     <div class="stat-item">
       <span class="stat-number">0</span>
@@ -718,23 +739,24 @@
 </header>
 
 <!-- ── TICKER ── -->
-<div class="ticker-wrapper">
+<div class="ticker-wrapper" id="ticker">
+  <button type="button" class="ticker-toggle" id="ticker-toggle" aria-pressed="false">Pause</button>
   <div class="ticker-track">
     <span class="ticker-item"><span>●</span> Heat is the deadliest U.S. climate hazard</span>
-    <span class="ticker-item"><span>●</span> Majority-minority tracts score 18 pts higher on average</span>
-    <span class="ticker-item"><span>●</span> 1 in 5 U.S. tracts scores Critical or High on CBI</span>
-    <span class="ticker-item"><span>●</span> FEMA maps underestimate flood risk in low-income areas</span>
+    <span class="ticker-item"><span>●</span> <span data-fill="minority-gap">Philadelphia tracts with more residents of color score higher</span></span>
+    <span class="ticker-item"><span>●</span> <span data-fill="high-share">Most Philadelphia tracts score High or Critical nationally</span></span>
+    <span class="ticker-item"><span>●</span> <span data-fill="disabled-gap">Tracts with more Disabled residents carry more climate burden</span></span>
     <span class="ticker-item"><span>●</span> Disabled communities are systematically underrepresented in emergency plans</span>
     <span class="ticker-item"><span>●</span> Renters have no control over HVAC systems or building adaptation</span>
     <span class="ticker-item"><span>●</span> Climate risk is not just about weather — it's about who can recover</span>
     <!-- duplicate for seamless loop -->
-    <span class="ticker-item"><span>●</span> Heat is the deadliest U.S. climate hazard</span>
-    <span class="ticker-item"><span>●</span> Majority-minority tracts score 18 pts higher on average</span>
-    <span class="ticker-item"><span>●</span> 1 in 5 U.S. tracts scores Critical or High on CBI</span>
-    <span class="ticker-item"><span>●</span> FEMA maps underestimate flood risk in low-income areas</span>
-    <span class="ticker-item"><span>●</span> Disabled communities are systematically underrepresented in emergency plans</span>
-    <span class="ticker-item"><span>●</span> Renters have no control over HVAC systems or building adaptation</span>
-    <span class="ticker-item"><span>●</span> Climate risk is not just about weather — it's about who can recover</span>
+    <span class="ticker-item" aria-hidden="true"><span>●</span> Heat is the deadliest U.S. climate hazard</span>
+    <span class="ticker-item" aria-hidden="true"><span>●</span> <span data-fill="minority-gap">Philadelphia tracts with more residents of color score higher</span></span>
+    <span class="ticker-item" aria-hidden="true"><span>●</span> <span data-fill="high-share">Most Philadelphia tracts score High or Critical nationally</span></span>
+    <span class="ticker-item" aria-hidden="true"><span>●</span> <span data-fill="disabled-gap">Tracts with more Disabled residents carry more climate burden</span></span>
+    <span class="ticker-item" aria-hidden="true"><span>●</span> Disabled communities are systematically underrepresented in emergency plans</span>
+    <span class="ticker-item" aria-hidden="true"><span>●</span> Renters have no control over HVAC systems or building adaptation</span>
+    <span class="ticker-item" aria-hidden="true"><span>●</span> Climate risk is not just about weather — it's about who can recover</span>
   </div>
 </div>
 
@@ -743,15 +765,15 @@
   <div class="section-label">Neighborhood Lookup</div>
   <h2>What's Your<br/>Neighborhood's Score?</h2>
   <p style="color: var(--muted); max-width: 560px; font-size: 1rem; line-height: 1.8;">
-    Enter a ZIP code to see how Climate Burden Index results will look: an overall score, tier, component breakdown, and the primary driver of a neighborhood's burden.
+    Enter a Philadelphia ZIP code to see the Climate Burden Index for every census tract in it: the overall score, tier, the five components, and what drives burden there.
   </p>
-  <p class="lookup-notice" style="max-width: 560px; font-size: 0.95rem; line-height: 1.7; border-left: 3px solid var(--accent); padding-left: 1rem;">
-    <strong>Preview only.</strong> Real tract scores are not published yet while the data pipeline is being built. Three example ZIP codes (19148, 19146 and 19133) show illustrative numbers, not real scores.
+  <p class="lookup-notice" id="lookup-notice" style="max-width: 560px; font-size: 0.95rem; line-height: 1.7; border-left: 3px solid var(--accent); padding-left: 1rem;">
+    <strong>Philadelphia pilot.</strong> Scores cover Philadelphia's census tracts, each ranked against every U.S. census tract with residents. Other cities are next.
   </p>
 
   <div class="lookup-input-row">
     <label for="zip-input" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;">ZIP code</label>
-    <input class="lookup-input" id="zip-input" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="Enter ZIP code — e.g. 19148" maxlength="5" />
+    <input class="lookup-input" id="zip-input" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="Philadelphia ZIP code — e.g. 19148" maxlength="5" />
     <button class="lookup-btn" onclick="lookupZip()">Look Up →</button>
   </div>
 
@@ -791,27 +813,27 @@
         <tr>
           <td>🏘️ Social Vulnerability</td>
           <td>25%</td>
-          <td>CDC/ATSDR SVI</td>
+          <td>CDC/ATSDR SVI 2022</td>
         </tr>
         <tr>
           <td>🌡️ Heat Exposure</td>
           <td>22%</td>
-          <td>CDC PLACES + NOAA</td>
+          <td>CDC EJI 2024: extreme heat days + housing age</td>
         </tr>
         <tr>
           <td>🌊 Flood Risk</td>
           <td>20%</td>
-          <td>FEMA NFHL</td>
+          <td>CDC EJI 2024 (from FEMA National Risk Index)</td>
         </tr>
         <tr>
           <td>💨 Air Quality</td>
           <td>18%</td>
-          <td>EPA EJScreen</td>
+          <td>CDC EJI 2024: ozone + diesel particulate matter</td>
         </tr>
         <tr>
           <td>🏠 Housing Instability</td>
           <td>15%</td>
-          <td>HUD CHAS</td>
+          <td>CDC/ATSDR SVI 2022: cost burden + crowding</td>
         </tr>
       </tbody>
     </table>
@@ -819,8 +841,9 @@
     <div style="margin-top: 2rem; padding: 1.25rem; border: 1px solid var(--border); background: rgba(230,57,70,0.05);">
       <div style="font-family: var(--mono); font-size: 0.65rem; color: var(--accent); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.75rem;">Equity Validation</div>
       <p style="font-size: 0.9rem; color: var(--muted); line-height: 1.7;">
-        Three formal audits confirm the CBI shows higher burden in majority-minority, low-income, and high-Disability communities — documenting real-world disparities, not methodological artifacts.
-        <a href="https://github.com/meyeringn/climate-burden-index/blob/main/notebooks/03%20equity%20validation.ipynb" target="_blank" style="color: var(--text); text-decoration: underline;">View Notebook 03 →</a>
+        <span id="audit-text">In Philadelphia, tracts with more Disabled residents, more residents of color and more low-income households score higher — documenting real-world disparities, not methodological artifacts.</span>
+        These audits run as automated tests every time the data is rebuilt.
+        <a href="https://github.com/meyeringn/climate-burden-index/blob/main/tests/test_scores.py" target="_blank" style="color: var(--text); text-decoration: underline;">View the audit tests →</a>
       </p>
     </div>
   </div>
@@ -891,62 +914,10 @@
 </footer>
 
 <script>
-  // ── Demo data for the lookup tool ──
-  // In production, this would query a pre-built JSON index or Netlify/GitHub function
-  // backed by data/processed/cbi_scores_national.csv
-  // ILLUSTRATIVE ONLY: these numbers are not calculated from real data. They
-  // show the result layout until the scoring pipeline publishes real scores.
-
-  const DEMO_DATA = {
-    '19148': {
-      tracts: ['421010018002', '421010018001'],
-      location: 'Example: South Philadelphia, PA',
-      cbi_score: 74.2,
-      tier: 'High',
-      tier_class: 'high',
-      primary_driver: 'Flood Risk',
-      components: {
-        'Social Vulnerability':  68,
-        'Heat Exposure':         61,
-        'Flood Risk':            88,
-        'Air Quality':           72,
-        'Housing Instability':   69,
-      },
-      plain_english: 'This neighborhood carries more cumulative climate burden than 74% of U.S. Census tracts — driven primarily by flood risk.'
-    },
-    '19146': {
-      tracts: ['421010015001'],
-      location: 'Example: Point Breeze / Graduate Hospital, PA',
-      cbi_score: 58.7,
-      tier: 'Elevated',
-      tier_class: 'elevated',
-      primary_driver: 'Air Quality',
-      components: {
-        'Social Vulnerability':  52,
-        'Heat Exposure':         55,
-        'Flood Risk':            48,
-        'Air Quality':           71,
-        'Housing Instability':   60,
-      },
-      plain_english: 'This neighborhood carries more cumulative climate burden than 58% of U.S. Census tracts — driven primarily by air quality burden from nearby freight corridors.'
-    },
-    '19133': {
-      tracts: ['421010036001'],
-      location: 'Example: Kensington / Port Richmond, PA',
-      cbi_score: 89.1,
-      tier: 'Critical',
-      tier_class: 'critical',
-      primary_driver: 'Social Vulnerability',
-      components: {
-        'Social Vulnerability':  94,
-        'Heat Exposure':         82,
-        'Flood Risk':            76,
-        'Air Quality':           88,
-        'Housing Instability':   91,
-      },
-      plain_english: 'This neighborhood carries more cumulative climate burden than 89% of U.S. Census tracts — one of the highest-burden neighborhoods in the city and country.'
-    },
-  };
+  // Real Climate Burden Index scores for Philadelphia, built by
+  // scripts/build_scores.py from CDC/ATSDR EJI 2024 and SVI 2022.
+  const DATA_URL = 'data/cbi-philadelphia.json';
+  let CBI = null;
 
   const TIER_COLORS = {
     'critical': '#e63946',
@@ -956,74 +927,171 @@
     'lower':    '#4a5568',
   };
 
-  function lookupZip() {
-    const zip = document.getElementById('zip-input').value.trim();
-    const container = document.getElementById('result-container');
-    const card = document.getElementById('result-card');
+  function esc(v) {
+    return String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
 
-    if (zip.length !== 5 || isNaN(zip)) {
-      card.innerHTML = `<p style="font-family: var(--mono); color: var(--accent); font-size: 0.8rem;">Please enter a valid 5-digit ZIP code.</p>`;
-      container.style.display = 'block';
-      return;
-    }
+  function tierFor(score) {
+    if (score >= 80) return ['Critical', 'critical'];
+    if (score >= 60) return ['High', 'high'];
+    if (score >= 40) return ['Elevated', 'elevated'];
+    if (score >= 20) return ['Moderate', 'moderate'];
+    return ['Lower', 'lower'];
+  }
 
-    // Only the three illustrative examples exist. Never invent a score for
-    // any other ZIP code: say plainly that real data isn't published yet.
-    const data = DEMO_DATA[zip];
-    if (!data) {
-      card.innerHTML = `
-        <p class="result-plain-english">Real Climate Burden Index scores for ZIP ${zip} aren't available yet. The data pipeline that will calculate scores for every Census tract is still being built.</p>
-        <p style="color: var(--muted); margin-top: 1rem;">To see what a result will look like, try one of the illustrative examples: 19148, 19146 or 19133.</p>`;
-      container.style.display = 'block';
-      return;
-    }
+  function placeName(t) {
+    return t.neighborhood ? `${t.neighborhood} · ${t.tract}` : t.tract;
+  }
 
-    const color = TIER_COLORS[data.tier_class];
+  async function loadData() {
+    if (CBI) return CBI;
+    const res = await fetch(DATA_URL);
+    if (!res.ok) throw new Error('data ' + res.status);
+    CBI = await res.json();
+    return CBI;
+  }
 
-    let barsHtml = '';
-    for (const [name, val] of Object.entries(data.components)) {
-      barsHtml += `
+  function fillStats(d) {
+    const scored = Object.values(d.tracts).filter(t => t.score !== null);
+    const high = scored.filter(t => t.score >= 60).length;
+    const gap = key => {
+      const vals = scored.filter(t => t.context[key] !== null).map(t => t.context[key]).sort((a, b) => a - b);
+      const mid = vals.length % 2 ? vals[(vals.length - 1) / 2] : (vals[vals.length / 2 - 1] + vals[vals.length / 2]) / 2;
+      const avg = xs => xs.reduce((a, b) => a + b, 0) / xs.length;
+      const above = scored.filter(t => t.context[key] !== null && t.context[key] > mid).map(t => t.score);
+      const rest = scored.filter(t => t.context[key] !== null && t.context[key] <= mid).map(t => t.score);
+      return Math.round(avg(above) - avg(rest));
+    };
+    const set = (sel, text) => document.querySelectorAll(sel).forEach(el => { el.textContent = text; });
+    set('#stat-scored', scored.length.toLocaleString('en-US'));
+    const compared = (d.compared_against.match(/[\d,]+/) || [''])[0];
+    if (compared) set('#stat-compared', compared);
+    set('[data-fill="high-share"]', `${high} of ${scored.length} Philadelphia tracts score High or Critical nationally`);
+    set('[data-fill="minority-gap"]', `Philadelphia tracts with more residents of color score ${gap('percent_minority')} points higher`);
+    set('[data-fill="disabled-gap"]', `Philadelphia tracts with more Disabled residents score ${gap('percent_disabled')} points higher`);
+    set('#audit-text', `In Philadelphia, tracts above the city median for Disabled residents score ${gap('percent_disabled')} points higher, for residents of color ${gap('percent_minority')} points higher, and for low-income households ${gap('percent_below_200pct_poverty')} points higher — documenting real-world disparities, not methodological artifacts.`);
+  }
+
+  function tractDetail(geoid) {
+    const t = CBI.tracts[geoid];
+    const color = TIER_COLORS[t.tier_class];
+    let bars = '';
+    for (const [name, val] of Object.entries(t.components)) {
+      bars += `
         <div class="component-row">
-          <div class="component-name">${name}</div>
-          <div class="bar-track">
+          <div class="component-name">${esc(name)}</div>
+          <div class="bar-track" role="img" aria-label="${esc(name)}: ${val} out of 100">
             <div class="bar-fill" data-width="${val}" style="background: ${color};"></div>
           </div>
           <div class="component-value">${val}</div>
         </div>`;
     }
-
-    card.innerHTML = `
-      <p class="example-banner" style="border: 1px solid var(--accent); padding: 0.6rem 0.9rem; margin-bottom: 1.2rem; font-size: 0.9rem;"><strong>Illustrative example.</strong> These are not real scores for this ZIP code. They show how a result will look once real data is published.</p>
+    const local = t.local_driver
+      ? `<div class="result-driver"><strong>What sets this tract apart in Philadelphia:</strong> ${esc(t.local_driver)} — the component where it sits furthest above the city's median, and the most locally actionable lever.</div>`
+      : '';
+    return `
       <div class="result-header">
         <div>
-          <div class="result-location">${data.location}</div>
-          <div class="result-score-big" style="color: ${color};">${data.cbi_score.toFixed(1)}</div>
-          <div class="result-tier-badge" style="color: ${color}; border-color: ${color};">${data.tier} Burden</div>
+          <div class="result-location">${esc(placeName(t))}</div>
+          <div class="result-score-big" style="color: ${color};">${t.score.toFixed(1)}</div>
+          <div class="result-tier-badge" style="color: ${color}; border-color: ${color};">${esc(t.tier)} Burden</div>
         </div>
-        <div class="result-plain-english">${data.plain_english}</div>
+        <div class="result-plain-english">This tract carries more cumulative climate burden than ${Math.round(t.score)}% of U.S. census tracts with residents. About ${t.population.toLocaleString('en-US')} people live here.</div>
       </div>
       <div class="components-label">Component Scores (0–100 national percentile)</div>
-      ${barsHtml}
-      <div class="result-driver">
-        <strong>Primary driver:</strong> ${data.primary_driver} — the component variable with the highest individual score, and the primary policy lever for reducing burden in this tract.
-      </div>
-    `;
-
-    container.style.display = 'block';
-
-    // Animate bars after render
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        card.querySelectorAll('.bar-fill').forEach(bar => {
-          bar.style.width = bar.dataset.width + '%';
-        });
-      });
-    });
+      ${bars}
+      <div class="result-driver"><strong>Highest national ranking:</strong> ${esc(t.primary_driver)}.</div>
+      ${local}`;
   }
 
-  // Allow Enter key in input
+  function showTract(geoid) {
+    const panel = document.getElementById('tract-detail');
+    panel.innerHTML = tractDetail(geoid);
+    document.querySelectorAll('.tract-row button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.geoid === geoid)));
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      panel.querySelectorAll('.bar-fill').forEach(bar => { bar.style.width = bar.dataset.width + '%'; });
+    }));
+    panel.focus();
+  }
+
+  async function lookupZip() {
+    const zip = document.getElementById('zip-input').value.trim();
+    const container = document.getElementById('result-container');
+    const card = document.getElementById('result-card');
+    container.style.display = 'block';
+
+    if (!/^\d{5}$/.test(zip)) {
+      card.innerHTML = `<p style="font-family: var(--mono); color: var(--accent); font-size: 0.8rem;">Please enter a valid 5-digit ZIP code.</p>`;
+      return;
+    }
+
+    try {
+      await loadData();
+    } catch {
+      card.innerHTML = `<p class="result-plain-english">The score data couldn't load. Please refresh the page and try again.</p>`;
+      return;
+    }
+
+    const z = CBI.zips[zip];
+    if (!z) {
+      card.innerHTML = `
+        <p class="result-plain-english">ZIP ${esc(zip)} isn't in the Philadelphia pilot.</p>
+        <p style="color: var(--muted); margin-top: 1rem;">Scores currently cover Philadelphia County. Try a Philadelphia ZIP code such as 19133, 19146 or 19153.</p>`;
+      return;
+    }
+
+    const rows = z.tracts.map(g => [g, CBI.tracts[g]])
+      .sort((a, b) => (b[1].score ?? -1) - (a[1].score ?? -1));
+    const scored = rows.filter(([, t]) => t.score !== null);
+    const summary = z.weighted_score !== null
+      ? (() => { const [tier, cls] = tierFor(z.weighted_score); return `
+          <div class="result-header">
+            <div>
+              <div class="result-location">ZIP ${esc(zip)} · ${scored.length} census tract${scored.length === 1 ? '' : 's'} with residents</div>
+              <div class="result-score-big" style="color: ${TIER_COLORS[cls]};">${z.weighted_score.toFixed(1)}</div>
+              <div class="result-tier-badge" style="color: ${TIER_COLORS[cls]}; border-color: ${TIER_COLORS[cls]};">${tier} Burden</div>
+            </div>
+            <div class="result-plain-english">Population-weighted average for the tracts in this ZIP code. Burden can vary a lot from tract to tract, so check each one below.</div>
+          </div>`; })()
+      : `<p class="result-plain-english">No tracts with residents were found in ZIP ${esc(zip)}.</p>`;
+
+    const table = `
+      <table class="variable-table" style="margin-top: 1.5rem; width: 100%;">
+        <caption style="text-align: left; color: var(--muted); padding-bottom: 0.5rem;">Census tracts in ZIP ${esc(zip)}, highest burden first</caption>
+        <thead><tr><th scope="col">Tract</th><th scope="col">Score</th><th scope="col">Tier</th><th scope="col">Details</th></tr></thead>
+        <tbody>
+          ${rows.map(([g, t]) => `
+            <tr class="tract-row">
+              <th scope="row" style="font-weight: normal; text-align: left;">${esc(placeName(t))}</th>
+              <td>${t.score === null ? '—' : t.score.toFixed(1)}</td>
+              <td>${t.score === null ? esc(t.reason) : esc(t.tier)}</td>
+              <td>${t.score === null ? '' : `<button type="button" class="lookup-btn" style="padding: 0.35rem 0.75rem; font-size: 0.8rem;" data-geoid="${g}" aria-pressed="false" aria-controls="tract-detail" aria-label="Show details for ${esc(placeName(t))}">Show</button>`}</td>
+            </tr>`).join('')}
+        </tbody>
+      </table>`;
+
+    card.innerHTML = summary + `<div id="tract-detail" tabindex="-1" style="margin-top: 1.5rem; outline: none;"></div>` + table +
+      `<p style="color: var(--muted); font-size: 0.8rem; margin-top: 1rem;">Data: CDC/ATSDR EJI 2024 and SVI 2022; ZIP-to-tract matching from the 2020 Census. Built ${esc(CBI.built)}.</p>`;
+    card.querySelectorAll('.tract-row button').forEach(b => b.addEventListener('click', () => showTract(b.dataset.geoid)));
+    if (scored.length) {
+      document.getElementById('tract-detail').innerHTML = tractDetail(scored[0][0]);
+      card.querySelector(`button[data-geoid="${scored[0][0]}"]`).setAttribute('aria-pressed', 'true');
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        card.querySelectorAll('.bar-fill').forEach(bar => { bar.style.width = bar.dataset.width + '%'; });
+      }));
+    }
+  }
+
   document.getElementById('zip-input').addEventListener('keydown', e => {
     if (e.key === 'Enter') lookupZip();
+  });
+  loadData().then(fillStats).catch(() => {});
+
+  // WCAG 2.2.2: moving content can be paused.
+  document.getElementById('ticker-toggle').addEventListener('click', e => {
+    const paused = document.getElementById('ticker').classList.toggle('paused');
+    e.currentTarget.setAttribute('aria-pressed', String(paused));
+    e.currentTarget.textContent = paused ? 'Play' : 'Pause';
   });
 </script>
 </body>

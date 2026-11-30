@@ -186,6 +186,19 @@ def build_philadelphia(ref):
         }
         tracts[g] = rec
 
+    # Local driver: the component where a tract sits furthest above Philadelphia's
+    # median. The national "primary driver" is often air quality, because ozone and
+    # diesel pollution are high citywide; the local driver shows what sets a tract apart.
+    scored = [t for t in tracts.values() if t["score"] is not None]
+    medians = {}
+    for k in WEIGHTS:
+        xs = sorted(t["components"][LABELS[k]] for t in scored)
+        medians[LABELS[k]] = xs[len(xs) // 2] if len(xs) % 2 else (xs[len(xs) // 2 - 1] + xs[len(xs) // 2]) / 2
+    for t in scored:
+        gaps = {name: t["components"][name] - medians[name] for name in medians}
+        best = max(gaps, key=lambda n: (gaps[n], WEIGHTS[[k for k in LABELS if LABELS[k] == n][0]]))
+        t["local_driver"] = best if gaps[best] > 0 else None
+
     zips = {}
     with (RAW / "zcta-tract-philadelphia.csv").open() as f:
         for row in csv.DictReader(f):
@@ -215,6 +228,7 @@ def build_philadelphia(ref):
         "geography": "Philadelphia County, PA census tracts (2020 boundaries)",
         "compared_against": f"{ref['tracts_compared']:,} U.S. census tracts with residents",
         "weights": {LABELS[k]: w for k, w in WEIGHTS.items()},
+        "philadelphia_medians": medians,
         "sources": [
             "CDC/ATSDR Environmental Justice Index 2024 (heat days, housing age, flood frequency from FEMA NRI, ozone, diesel PM)",
             "CDC/ATSDR Social Vulnerability Index 2022 (overall SVI, housing cost burden, crowding)",
