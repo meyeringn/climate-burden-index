@@ -1,0 +1,25 @@
+2026-11-30 04:55:58 === start discover ===
+2026-11-30 04:55:58 OK       6782 bytes  https://onemap.cdc.gov/onemapservices/rest/services/EJI/EJI_2024_Data_Service/MapServer?f=json
+2026-11-30 04:55:58 OK      21498 bytes  https://onemap.cdc.gov/onemapservices/rest/services/EJI/EJI_2024_Data_Service/MapServer/0?f=json
+2026-11-30 04:55:59 OK       6265 bytes  https://onemap.cdc.gov/onemapservices/rest/services/SVI/CDC_ATSDR_Social_Vulnerability_Index_2022_USA/MapServer?f=json
+2026-11-30 04:55:59 OK       2234 bytes  https://onemap.cdc.gov/onemapservices/rest/services/SVI/CDC_ATSDR_Social_Vulnerability_Index_2022_USA/MapServer/0?f=json
+2026-11-30 04:55:59 OK      29872 bytes  https://onemap.cdc.gov/onemapservices/rest/services/SVI/CDC_ATSDR_Social_Vulnerability_Index_2022_USA/MapServer/1?f=json
+2026-11-30 04:55:59 OK      29871 bytes  https://onemap.cdc.gov/onemapservices/rest/services/SVI/CDC_ATSDR_Social_Vulnerability_Index_2022_USA/MapServer/2?f=json
+2026-11-30 04:55:59 OK       2274 bytes  https://onemap.cdc.gov/onemapservices/rest/services/SVI/CDC_ATSDR_Social_Vulnerability_Index_2022_USA/MapServer/3?f=json
+2026-11-30 04:55:59 OK      29902 bytes  https://onemap.cdc.gov/onemapservices/rest/services/SVI/CDC_ATSDR_Social_Vulnerability_Index_2022_USA/MapServer/4?f=json
+2026-11-30 04:56:00 OK      29917 bytes  https://onemap.cdc.gov/onemapservices/rest/services/SVI/CDC_ATSDR_Social_Vulnerability_Index_2022_USA/MapServer/5?f=json
+2026-11-30 04:56:00 OK       2279 bytes  https://onemap.cdc.gov/onemapservices/rest/services/SVI/CDC_ATSDR_Social_Vulnerability_Index_2022_USA/MapServer/6?f=json
+2026-11-30 04:56:00 OK      29905 bytes  https://onemap.cdc.gov/onemapservices/rest/services/SVI/CDC_ATSDR_Social_Vulnerability_Index_2022_USA/MapServer/7?f=json
+2026-11-30 04:56:00 OK      29904 bytes  https://onemap.cdc.gov/onemapservices/rest/services/SVI/CDC_ATSDR_Social_Vulnerability_Index_2022_USA/MapServer/8?f=json
+2026-11-30 04:56:00 OK       2287 bytes  https://onemap.cdc.gov/onemapservices/rest/services/SVI/CDC_ATSDR_Social_Vulnerability_Index_2022_USA/MapServer/9?f=json
+2026-11-30 04:56:00 OK      29915 bytes  https://onemap.cdc.gov/onemapservices/rest/services/SVI/CDC_ATSDR_Social_Vulnerability_Index_2022_USA/MapServer/10?f=json
+2026-11-30 04:56:00 OK      29914 bytes  https://onemap.cdc.gov/onemapservices/rest/services/SVI/CDC_ATSDR_Social_Vulnerability_Index_2022_USA/MapServer/11?f=json
+2026-11-30 04:56:00 OK       2286 bytes  https://onemap.cdc.gov/onemapservices/rest/services/SVI/CDC_ATSDR_Social_Vulnerability_Index_2022_USA/MapServer/12?f=json
+2026-11-30 04:56:01 OK      29914 bytes  https://onemap.cdc.gov/onemapservices/rest/services/SVI/CDC_ATSDR_Social_Vulnerability_Index_2022_USA/MapServer/13?f=json
+2026-11-30 04:56:01 OK      29913 bytes  https://onemap.cdc.gov/onemapservices/rest/services/SVI/CDC_ATSDR_Social_Vulnerability_Index_2022_USA/MapServer/14?f=json
+2026-11-30 04:56:01 FAIL discover nri service: URLError: <urlopen error [Errno -2] Name or service not known>
+2026-11-30 04:56:01   nri zip candidate failed: HTTP Error 403: Forbidden
+2026-11-30 04:56:01   nri zip candidate failed: HTTP Error 403: Forbidden
+2026-11-30 04:56:01 FAIL discover nri zip: RuntimeError: no NRI zip candidate worked
+2026-11-30 04:56:01 OK zcta header read
+2026-11-30 04:56:01 === end discover ===
