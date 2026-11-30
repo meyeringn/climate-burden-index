@@ -118,18 +118,21 @@ SVI_FIELDS = ["FIPS", "LOCATION", "E_TOTPOP", "RPL_THEMES", "EPL_HBURD", "EPL_CR
 
 
 def query(base, layer, where, fields, geometry=False):
-    params = {"where": where, "outFields": ",".join(fields), "returnGeometry": "true" if geometry else "false",
-              "f": "json", "resultRecordCount": "10000"}
-    if geometry:
-        params.update({"outSR": "4326", "geometryPrecision": "5", "maxAllowableOffset": "0.0002"})
-    url = f"{base}/{layer}/query?" + urllib.parse.urlencode(params)
-    data = get_json(url)
-    if "error" in data:
-        raise RuntimeError(json.dumps(data["error"])[:300])
-    feats = data.get("features", [])
-    if data.get("exceededTransferLimit"):
-        raise RuntimeError("transfer limit exceeded; add paging")
-    return feats
+    """ArcGIS query with paging (ordered by the first field) until all rows are in."""
+    feats, offset = [], 0
+    while True:
+        params = {"where": where, "outFields": ",".join(fields), "returnGeometry": "true" if geometry else "false",
+                  "f": "json", "orderByFields": fields[0], "resultOffset": str(offset), "resultRecordCount": "2000"}
+        if geometry:
+            params.update({"outSR": "4326", "geometryPrecision": "5", "maxAllowableOffset": "0.0002"})
+        data = get_json(f"{base}/{layer}/query?" + urllib.parse.urlencode(params))
+        if "error" in data:
+            raise RuntimeError(json.dumps(data["error"])[:300])
+        page = data.get("features", [])
+        feats += page
+        if not page or not data.get("exceededTransferLimit"):
+            return feats
+        offset += len(page)
 
 
 def ring_centroid(rings):
