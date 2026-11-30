@@ -6,7 +6,7 @@ a failed run can still be diagnosed from the committed log.
 
 Mode "discover" saves each service's layer list and field names.
 """
-import io, json, sys, time, traceback, urllib.request, zipfile
+import io, json, sys, time, urllib.parse, urllib.request, zipfile
 from pathlib import Path
 
 RAW = Path(__file__).resolve().parent.parent / "data" / "raw"
@@ -105,8 +105,90 @@ def discover():
     try_step("discover zcta", zcta)
 
 
+EJI_FIELDS = [
+    "GEOID", "GEOID_2020", "LOCATION", "E_TOTPOP",
+    "E_NEHD", "EPL_NEHD", "E_RFLD", "EPL_RFLD", "E_CFLD", "EPL_CFLD",
+    "E_PM", "EPL_PM", "E_OZONE", "EPL_OZONE",
+    "E_HOUBDN", "EPL_HOUBDN", "E_HOUAGE", "EPL_HOUAGE",
+    "E_DISABL", "EPL_DISABL", "E_MINRTY", "EPL_MINRTY", "E_POV200", "EPL_POV200",
+    "RPL_SVM", "RPL_EJI", "RPL_EJI_CBM",
+]
+SVI_FIELDS = ["FIPS", "LOCATION", "E_TOTPOP", "RPL_THEMES", "EPL_HBURD", "EPL_CROWD", "EP_DISABL", "EP_POV150"]
+
+
+def query(base, layer, where, fields, geometry=False):
+    params = {"where": where, "outFields": ",".join(fields), "returnGeometry": "true" if geometry else "false",
+              "f": "json", "resultRecordCount": "5000"}
+    if geometry:
+        params.update({"outSR": "4326", "geometryPrecision": "5", "maxAllowableOffset": "0.0002"})
+    url = f"{base}/{layer}/query?" + urllib.parse.urlencode(params)
+    data = get_json(url)
+    if "error" in data:
+        raise RuntimeError(json.dumps(data["error"])[:300])
+    feats = data.get("features", [])
+    if data.get("exceededTransferLimit"):
+        raise RuntimeError("transfer limit exceeded; add paging")
+    return feats
+
+
+def ring_centroid(rings):
+    """Area-weighted centroid of the largest ring (good enough for labeling)."""
+    best, best_a = None, 0.0
+    for ring in rings:
+        a = cx = cy = 0.0
+        for (x1, y1), (x2, y2) in zip(ring, ring[1:]):
+            c = x1 * y2 - x2 * y1
+            a += c; cx += (x1 + x2) * c; cy += (y1 + y2) * c
+        if abs(a) > best_a and a != 0:
+            best_a, best = abs(a), (cx / (3 * a), cy / (3 * a))
+    return [round(best[0], 5), round(best[1], 5)] if best else None
+
+
+def fetch():
+    out = RAW
+    def eji():
+        feats = query(SERVICES["eji2024"], 0, "STATEFP='42' AND COUNTYFP='101'", EJI_FIELDS, geometry=True)
+        if len(feats) < 300:
+            raise RuntimeError(f"only {len(feats)} EJI tracts")
+        rows, shapes = [], {"type": "FeatureCollection", "features": []}
+        for f in feats:
+            a = f["attributes"]
+            a["centroid"] = ring_centroid(f.get("geometry", {}).get("rings", []))
+            rows.append(a)
+            shapes["features"].append({"type": "Feature", "properties": {"GEOID": a["GEOID"]},
+                                       "geometry": {"type": "Polygon", "coordinates": f.get("geometry", {}).get("rings", [])}})
+        rows.sort(key=lambda r: r["GEOID"])
+        (out / "eji2024-philadelphia.json").write_text(json.dumps({"source": SERVICES["eji2024"] + "/0", "retrieved": time.strftime("%Y-%m-%d"), "rows": rows}, indent=0))
+        (out / "tracts-philadelphia.geojson").write_text(json.dumps(shapes, separators=(",", ":")))
+        log(f"saved {len(rows)} EJI tracts")
+    try_step("fetch eji", eji)
+
+    def svi():
+        feats = query(SERVICES["svi2022"], 2, "STCNTY='42101'", SVI_FIELDS)
+        if len(feats) < 300:
+            raise RuntimeError(f"only {len(feats)} SVI tracts")
+        rows = sorted((f["attributes"] for f in feats), key=lambda r: r["FIPS"])
+        (out / "svi2022-philadelphia.json").write_text(json.dumps({"source": SERVICES["svi2022"] + "/2", "retrieved": time.strftime("%Y-%m-%d"), "rows": rows}, indent=0))
+        log(f"saved {len(rows)} SVI tracts")
+    try_step("fetch svi", svi)
+
+    def zcta():
+        req = urllib.request.Request(ZCTA_REL, headers=UA)
+        keep = []
+        with urllib.request.urlopen(req, timeout=300) as r:
+            header = r.readline().decode("utf-8-sig").strip().split("|")
+            gi, zi, ai = header.index("GEOID_TRACT_20"), header.index("GEOID_ZCTA5_20"), header.index("AREALAND_PART")
+            for raw in r:
+                parts = raw.decode("utf-8").rstrip("\n").split("|")
+                if parts[gi].startswith("42101") and parts[zi]:
+                    keep.append(f"{parts[zi]},{parts[gi]},{parts[ai]}")
+        (out / "zcta-tract-philadelphia.csv").write_text("zcta,tract,land_area_part\n" + "\n".join(sorted(keep)) + "\n")
+        log(f"saved {len(keep)} ZCTA-tract pairs")
+    try_step("fetch zcta", zcta)
+
+
 if __name__ == "__main__":
     mode = sys.argv[1] if len(sys.argv) > 1 else "discover"
     log(f"=== start {mode} ===")
-    discover()
+    {"discover": discover, "fetch": fetch}[mode]()
     log(f"=== end {mode} ===")

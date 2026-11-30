@@ -25,7 +25,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Fetch
-        run: python scripts/fetch_sources.py discover
+        run: python scripts/fetch_sources.py fetch
       - name: Commit results and log
         if: always()
         run: |
