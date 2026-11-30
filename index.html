@@ -681,7 +681,7 @@
       <li><a href="#lookup">Lookup</a></li>
       <li><a href="#methodology">Methodology</a></li>
       <li><a href="https://github.com/meyeringn/climate-burden-index" target="_blank">GitHub</a></li>
-      <li><a href="https://github.com/meyeringn/climate-burden-index/blob/main/POLICY-USES.md" target="_blank">Policy Uses</a></li>
+      <li><a href="https://github.com/meyeringn/climate-burden-index/blob/main/policy-uses.md" target="_blank">Policy Uses</a></li>
     </ul>
   </nav>
 
@@ -743,15 +743,19 @@
   <div class="section-label">Neighborhood Lookup</div>
   <h2>What's Your<br/>Neighborhood's Score?</h2>
   <p style="color: var(--muted); max-width: 560px; font-size: 1rem; line-height: 1.8;">
-    Enter a ZIP code to retrieve Climate Burden Index scores for Census tracts in that area. See your overall score, tier, component breakdown, and the primary driver of your neighborhood's burden.
+    Enter a ZIP code to see how Climate Burden Index results will look: an overall score, tier, component breakdown, and the primary driver of a neighborhood's burden.
+  </p>
+  <p class="lookup-notice" style="max-width: 560px; font-size: 0.95rem; line-height: 1.7; border-left: 3px solid var(--accent); padding-left: 1rem;">
+    <strong>Preview only.</strong> Real tract scores are not published yet while the data pipeline is being built. Three example ZIP codes (19148, 19146 and 19133) show illustrative numbers, not real scores.
   </p>
 
   <div class="lookup-input-row">
-    <input class="lookup-input" id="zip-input" type="text" placeholder="Enter ZIP code — e.g. 19148" maxlength="5" />
+    <label for="zip-input" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;">ZIP code</label>
+    <input class="lookup-input" id="zip-input" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="Enter ZIP code — e.g. 19148" maxlength="5" />
     <button class="lookup-btn" onclick="lookupZip()">Look Up →</button>
   </div>
 
-  <div id="result-container">
+  <div id="result-container" aria-live="polite">
     <div class="result-card" id="result-card">
       <!-- Populated by JS -->
     </div>
@@ -769,7 +773,7 @@
     <p>
       Every weight decision and variable selection reflects that baseline. The Social Vulnerability Index is weighted highest because adaptive capacity — the ability to prepare, respond, and recover — determines outcomes more than physical exposure alone.
     </p>
-    <a href="https://github.com/meyeringn/climate-burden-index/blob/main/methodology/METHODOLOGY.md" target="_blank" class="btn btn-ghost" style="margin-top: 1rem;">
+    <a href="https://github.com/meyeringn/climate-burden-index/blob/main/methodology.md" target="_blank" class="btn btn-ghost" style="margin-top: 1rem;">
       Read Full Methodology →
     </a>
   </div>
@@ -816,7 +820,7 @@
       <div style="font-family: var(--mono); font-size: 0.65rem; color: var(--accent); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.75rem;">Equity Validation</div>
       <p style="font-size: 0.9rem; color: var(--muted); line-height: 1.7;">
         Three formal audits confirm the CBI shows higher burden in majority-minority, low-income, and high-Disability communities — documenting real-world disparities, not methodological artifacts.
-        <a href="https://github.com/meyeringn/climate-burden-index/blob/main/notebooks/03_equity_validation.ipynb" target="_blank" style="color: var(--text); text-decoration: underline;">View Notebook 03 →</a>
+        <a href="https://github.com/meyeringn/climate-burden-index/blob/main/notebooks/03%20equity%20validation.ipynb" target="_blank" style="color: var(--text); text-decoration: underline;">View Notebook 03 →</a>
       </p>
     </div>
   </div>
@@ -871,7 +875,7 @@
     <p>
       Every methodology decision is documented and open to critique. If you disagree with a decision, open an issue. That is the point of open source.
     </p>
-    <a href="https://github.com/meyeringn/climate-burden-index/blob/main/ABOUT-THE-AUTHOR.md" target="_blank" class="btn btn-ghost" style="margin-top: 1.5rem;">Read About the Author →</a>
+    <a href="https://github.com/meyeringn/climate-burden-index/blob/main/about-the-author.md" target="_blank" class="btn btn-ghost" style="margin-top: 1.5rem;">Read About the Author →</a>
   </div>
 </section>
 
@@ -879,9 +883,9 @@
 <footer>
   <p>Climate Burden Index v1.0 · Built in Philadelphia · <a href="https://github.com/meyeringn/climate-burden-index" target="_blank">github.com/meyeringn/climate-burden-index</a></p>
   <ul class="footer-links">
-    <li><a href="https://github.com/meyeringn/climate-burden-index/blob/main/methodology/METHODOLOGY.md" target="_blank">Methodology</a></li>
-    <li><a href="https://github.com/meyeringn/climate-burden-index/blob/main/DATA-SOURCES.md" target="_blank">Data Sources</a></li>
-    <li><a href="https://github.com/meyeringn/climate-burden-index/blob/main/CONTRIBUTING.md" target="_blank">Contribute</a></li>
+    <li><a href="https://github.com/meyeringn/climate-burden-index/blob/main/methodology.md" target="_blank">Methodology</a></li>
+    <li><a href="https://github.com/meyeringn/climate-burden-index/blob/main/data-sources.md" target="_blank">Data Sources</a></li>
+    <li><a href="https://github.com/meyeringn/climate-burden-index/blob/main/contributing.md" target="_blank">Contribute</a></li>
     <li><a href="https://github.com/meyeringn" target="_blank">GitHub</a></li>
   </ul>
 </footer>
@@ -890,12 +894,13 @@
   // ── Demo data for the lookup tool ──
   // In production, this would query a pre-built JSON index or Netlify/GitHub function
   // backed by data/processed/cbi_scores_national.csv
-  // This demo returns plausible illustrative data for a set of Philadelphia-area ZIPs
+  // ILLUSTRATIVE ONLY: these numbers are not calculated from real data. They
+  // show the result layout until the scoring pipeline publishes real scores.
 
   const DEMO_DATA = {
     '19148': {
       tracts: ['421010018002', '421010018001'],
-      location: 'South Philadelphia, PA',
+      location: 'Example: South Philadelphia, PA',
       cbi_score: 74.2,
       tier: 'High',
       tier_class: 'high',
@@ -911,7 +916,7 @@
     },
     '19146': {
       tracts: ['421010015001'],
-      location: 'Point Breeze / Graduate Hospital, PA',
+      location: 'Example: Point Breeze / Graduate Hospital, PA',
       cbi_score: 58.7,
       tier: 'Elevated',
       tier_class: 'elevated',
@@ -927,7 +932,7 @@
     },
     '19133': {
       tracts: ['421010036001'],
-      location: 'Kensington / Port Richmond, PA',
+      location: 'Example: Kensington / Port Richmond, PA',
       cbi_score: 89.1,
       tier: 'Critical',
       tier_class: 'critical',
@@ -962,36 +967,15 @@
       return;
     }
 
-    // Use demo data if available, otherwise generate plausible random result
-    let data = DEMO_DATA[zip];
+    // Only the three illustrative examples exist. Never invent a score for
+    // any other ZIP code: say plainly that real data isn't published yet.
+    const data = DEMO_DATA[zip];
     if (!data) {
-      const score = Math.round(30 + Math.random() * 55);
-      let tier, tier_class;
-      if (score >= 80)      { tier = 'Critical'; tier_class = 'critical'; }
-      else if (score >= 60) { tier = 'High';     tier_class = 'high'; }
-      else if (score >= 40) { tier = 'Elevated'; tier_class = 'elevated'; }
-      else if (score >= 20) { tier = 'Moderate'; tier_class = 'moderate'; }
-      else                  { tier = 'Lower';    tier_class = 'lower'; }
-
-      const components = {
-        'Social Vulnerability': Math.round(score * 0.9 + Math.random() * 20),
-        'Heat Exposure':        Math.round(score * 0.85 + Math.random() * 25),
-        'Flood Risk':           Math.round(score * 0.8 + Math.random() * 30),
-        'Air Quality':          Math.round(score * 0.9 + Math.random() * 20),
-        'Housing Instability':  Math.round(score * 0.85 + Math.random() * 25),
-      };
-      // cap at 99
-      Object.keys(components).forEach(k => { components[k] = Math.min(99, components[k]); });
-      const driver = Object.keys(components).reduce((a, b) => components[a] > components[b] ? a : b);
-
-      data = {
-        location: `ZIP ${zip}`,
-        cbi_score: score + (Math.random() * 0.9).toFixed(1) * 1,
-        tier, tier_class,
-        primary_driver: driver,
-        components,
-        plain_english: `This neighborhood carries more cumulative climate burden than ${score}% of U.S. Census tracts — driven primarily by ${driver.toLowerCase()}.`
-      };
+      card.innerHTML = `
+        <p class="result-plain-english">Real Climate Burden Index scores for ZIP ${zip} aren't available yet. The data pipeline that will calculate scores for every Census tract is still being built.</p>
+        <p style="color: var(--muted); margin-top: 1rem;">To see what a result will look like, try one of the illustrative examples: 19148, 19146 or 19133.</p>`;
+      container.style.display = 'block';
+      return;
     }
 
     const color = TIER_COLORS[data.tier_class];
@@ -1009,6 +993,7 @@
     }
 
     card.innerHTML = `
+      <p class="example-banner" style="border: 1px solid var(--accent); padding: 0.6rem 0.9rem; margin-bottom: 1.2rem; font-size: 0.9rem;"><strong>Illustrative example.</strong> These are not real scores for this ZIP code. They show how a result will look once real data is published.</p>
       <div class="result-header">
         <div>
           <div class="result-location">${data.location}</div>

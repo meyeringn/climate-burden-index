@@ -5,17 +5,19 @@
 
 ### for every U.S. Census tract — open, reproducible, and built to be used.
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Data: Federal Public Domain](https://img.shields.io/badge/Data-Federal%20Public%20Domain-green.svg)](DATA-SOURCES.md)
-[![Methodology: Open](https://img.shields.io/badge/Methodology-Fully%20Documented-orange.svg)](methodology/METHODOLOGY.md)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](license.txt)
+[![Data: Federal Public Domain](https://img.shields.io/badge/Data-Federal%20Public%20Domain-green.svg)](data-sources.md)
+[![Methodology: Open](https://img.shields.io/badge/Methodology-Fully%20Documented-orange.svg)](methodology.md)
 [![Python 3.8+](https://img.shields.io/badge/Python-3.8%2B-blue.svg)](notebooks/)
 [![GitHub Pages](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-blueviolet)](https://meyeringn.github.io/climate-burden-index)
 
-**[Live Lookup Tool](https://meyeringn.github.io/climate-burden-index) · [Methodology](methodology/METHODOLOGY.md) · [Policy Uses](POLICY-USES.md) · [Data Sources](DATA-SOURCES.md)**
+**[Live Lookup Tool](https://meyeringn.github.io/climate-burden-index) · [Methodology](methodology.md) · [Policy Uses](policy-uses.md) · [Data Sources](data-sources.md)**
 
 </div>
 
 -----
+
+> **Status:** the scoring pipeline is still being built, so the live lookup is a preview. Three example ZIP codes show illustrative numbers, clearly labeled; every other ZIP code says real scores aren't available yet. EPA removed EJScreen from its website in February 2025, so the air-quality data source is under review.
 
 ## What is the Climate Burden Index?
 
@@ -63,7 +65,7 @@ This index is not politically neutral.
 
 It is built on the documented reality that communities of color, low-income communities, Disabled communities, and communities with limited English proficiency bear disproportionate climate burdens they did not create. Every weight decision, variable selection, and validation step reflects that baseline.
 
-The Social Vulnerability Index — weighted highest at 25% — explicitly includes **Disability status** as a component variable. This index treats Disabled communities as a primary equity concern, not a footnote. See [METHODOLOGY.md](methodology/METHODOLOGY.md) for the full rationale.
+The Social Vulnerability Index — weighted highest at 25% — explicitly includes **Disability status** as a component variable. This index treats Disabled communities as a primary equity concern, not a footnote. See [METHODOLOGY.md](methodology.md) for the full rationale.
 
 **Equity Validation:** Notebook 03 runs three formal audits confirming that high-CBI tracts show higher burden in majority-minority, low-income, and high-Disability communities — consistent with documented real-world disparities, not methodological artifacts.
 
