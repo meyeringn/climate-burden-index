@@ -3,7 +3,7 @@
 
 ### A composite equity score measuring cumulative climate vulnerability
 
-### for every U.S. Census tract — open, reproducible, and built to be used.
+### for U.S. Census tracts — starting with every tract in Philadelphia. Open, reproducible, and built to be used.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](license.txt)
 [![Data: Federal Public Domain](https://img.shields.io/badge/Data-Federal%20Public%20Domain-green.svg)](data-sources.md)
@@ -17,7 +17,7 @@
 
 -----
 
-> **Status:** the scoring pipeline is still being built, so the live lookup is a preview. Three example ZIP codes show illustrative numbers, clearly labeled; every other ZIP code says real scores aren't available yet. EPA removed EJScreen from its website in February 2025, so the air-quality data source is under review.
+> **Status (v1.1, November 2026):** real scores for all 388 Philadelphia census tracts with residents, each ranked against 82,744 U.S. tracts. Built from CDC/ATSDR EJI 2024 and SVI 2022 by an automated pipeline that refreshes every quarter. Other cities are next.
 
 ## What is the Climate Burden Index?
 
@@ -35,11 +35,11 @@ The **Climate Burden Index (CBI)** is an open-source composite score that makes 
 
 |Variable              |Weight |Source           |Why It’s Here                                                      |
 |----------------------|-------|-----------------|-------------------------------------------------------------------|
-|🏘️ Social Vulnerability|**25%**|CDC/ATSDR SVI    |Adaptive capacity determines outcomes more than exposure alone     |
-|🌡️ Heat Exposure       |**22%**|CDC PLACES + NOAA|Deadliest U.S. climate hazard; Disabled and elderly most at risk   |
-|🌊 Flood Risk          |**20%**|FEMA NFHL        |Rapidly worsening; FEMA maps underestimate risk in low-income areas|
-|💨 Air Quality         |**18%**|EPA EJScreen     |Industrial siting discrimination is most documented here           |
-|🏠 Housing Instability |**15%**|HUD CHAS         |Determines whether communities can recover, not just survive       |
+|🏘️ Social Vulnerability|**25%**|CDC/ATSDR SVI 2022|Adaptive capacity determines outcomes more than exposure alone     |
+|🌡️ Heat Exposure       |**22%**|CDC EJI 2024: heat days + housing age|Deadliest U.S. climate hazard; Disabled and elderly most at risk   |
+|🌊 Flood Risk          |**20%**|CDC EJI 2024 (FEMA NRI flood frequency)|Rapidly worsening; FEMA maps underestimate risk in low-income areas|
+|💨 Air Quality         |**18%**|CDC EJI 2024: ozone + diesel PM|Industrial siting discrimination is most documented here           |
+|🏠 Housing Instability |**15%**|CDC/ATSDR SVI 2022: cost burden + crowding|Determines whether communities can recover, not just survive       |
 
 All variables are nationally normalized to percentile scores before weighting. Weights sum to 100%.
 
@@ -67,7 +67,7 @@ It is built on the documented reality that communities of color, low-income comm
 
 The Social Vulnerability Index — weighted highest at 25% — explicitly includes **Disability status** as a component variable. This index treats Disabled communities as a primary equity concern, not a footnote. See [METHODOLOGY.md](methodology.md) for the full rationale.
 
-**Equity Validation:** Notebook 03 runs three formal audits confirming that high-CBI tracts show higher burden in majority-minority, low-income, and high-Disability communities — consistent with documented real-world disparities, not methodological artifacts.
+**Equity Validation (Philadelphia, v1.1):** tracts above the city median for Disabled residents score 18 points higher than the rest; for residents of color, 20 points higher; for households below 200% of poverty, 23 points higher. These audits run as automated tests (`tests/test_scores.py`) every time the data is rebuilt.
 
 -----
 
@@ -75,33 +75,20 @@ The Social Vulnerability Index — weighted highest at 25% — explicitly includ
 
 ```
 climate-burden-index/
-│
-├── 📋 README.md                    ← You are here
-├── 📄 METHODOLOGY.md (→ methodology/)  ← The intellectual core. Read this.
-├── 📄 POLICY-USES.md               ← How advocates, planners, journalists can use this
-├── 📄 DATA-SOURCES.md              ← Every source, download link, and known limitation
-├── 📄 CONTRIBUTING.md              ← How to challenge, improve, or extend this work
-├── 📄 ABOUT-THE-AUTHOR.md          ← The personal stakes behind the methodology
-│
-├── 📓 notebooks/
-│   ├── 01_data_pipeline.ipynb      ← Download and merge all five federal datasets
-│   ├── 02_score_calculation.ipynb  ← Apply weights, compute CBI, assign tiers
-│   └── 03_equity_validation.ipynb  ← Racial, income, and disability disparity audits
-│
-├── 📊 methodology/
-│   └── METHODOLOGY.md             ← Full variable rationale, weighting, validation approach
-│
-├── 📁 data/
-│   ├── raw/                        ← Downloaded source files (not tracked in git; see DATA-SOURCES.md)
-│   └── processed/
-│       ├── cbi_scores_national.csv ← Final scored dataset (all U.S. Census tracts)
-│       └── cbi_state_summary.csv   ← State-level aggregations
-│
-├── 📁 findings/
-│   └── equity_audit_*.png          ← Validation charts from Notebook 03
-│
-└── 🌐 docs/
-    └── index.html                  ← GitHub Pages live lookup tool
+├── index.html                       ← Live lookup tool (GitHub Pages)
+├── methodology.md                   ← Variable rationale, weighting, validation, limitations
+├── data-sources.md                  ← Every source, field and known issue
+├── policy-uses.md · contributing.md · about-the-author.md
+├── scripts/
+│   ├── fetch_sources.py             ← Downloads CDC and Census data (runs on GitHub Actions)
+│   └── build_scores.py              ← Ranks, weights and scores every tract
+├── data/
+│   ├── cbi-philadelphia.json        ← Scores for every Philadelphia tract and ZIP code
+│   ├── national-reference.json      ← National quantiles used for ranking
+│   └── raw/                         ← Philadelphia source snapshots + fetch log
+├── tests/test_scores.py             ← Math, data and equity-audit tests
+├── notebooks/                       ← v1.0 design notebooks (superseded by scripts/)
+└── .github/workflows/               ← Quarterly data refresh and tests
 ```
 
 -----
@@ -109,19 +96,20 @@ climate-burden-index/
 ## Quick Start
 
 ```bash
-# Clone the repo
 git clone https://github.com/meyeringn/climate-burden-index.git
 cd climate-burden-index
 
-# Install dependencies
-pip install pandas geopandas requests tqdm openpyxl matplotlib
+# Rebuild Philadelphia's scores from the committed snapshots (Python 3.10+, no packages needed)
+python3 scripts/build_scores.py
 
-# Run the full pipeline
-jupyter notebook notebooks/01_data_pipeline.ipynb
-# Then: 02_score_calculation.ipynb → 03_equity_validation.ipynb
+# Run the tests, including the equity audits
+python3 -m unittest discover tests
+
+# Re-download everything from CDC and the Census Bureau (about 3 minutes)
+python3 scripts/fetch_sources.py fetch && python3 scripts/build_scores.py
 ```
 
-**Or: skip the pipeline entirely.** The final scored national dataset is available in `data/processed/cbi_scores_national.csv`. Join it to any geographic data using the 11-digit Census tract FIPS code.
+Join `data/cbi-philadelphia.json` to any map using the 11-digit census tract code.
 
 -----
 
@@ -129,10 +117,9 @@ jupyter notebook notebooks/01_data_pipeline.ipynb
 
 The [GitHub Pages site](https://meyeringn.github.io/climate-burden-index) lets you:
 
-- Enter any U.S. ZIP code to retrieve CBI scores for tracts in that area
-- See a component breakdown (which variable is driving the score)
-- Download the data for your neighborhood as a CSV
-- Embed a score badge for use in community presentations or grant applications
+- Enter a Philadelphia ZIP code to see every census tract in it, highest burden first
+- See each tract's score, tier and five-component breakdown
+- See the component ranked highest nationally, and the one that sets the tract apart within Philadelphia
 
 -----
 
