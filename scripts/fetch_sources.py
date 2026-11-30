@@ -23,6 +23,7 @@ NRI_ZIPS = [
     "https://hazards.fema.gov/nri/Content/StaticDocuments/DataDownload//NRI_Table_CensusTracts/NRI_Table_CensusTracts_Pennsylvania.zip",
     "https://hazards.fema.gov/nri/Content/StaticDocuments/DataDownload/NRI_Table_CensusTracts/NRI_Table_CensusTracts_Pennsylvania.zip",
 ]
+STATES = ["01","02","04","05","06","08","09","10","11","12","13","15","16","17","18","19","20","21","22","23","24","25","26","27","28","29","30","31","32","33","34","35","36","37","38","39","40","41","42","44","45","46","47","48","49","50","51","53","54","55","56"]
 ZCTA_REL = "https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_tract20_natl.txt"
 
 
@@ -108,7 +109,7 @@ def discover():
 EJI_FIELDS = [
     "GEOID", "GEOID_2020", "LOCATION", "E_TOTPOP",
     "E_NEHD", "EPL_NEHD", "E_RFLD", "EPL_RFLD", "E_CFLD", "EPL_CFLD",
-    "E_PM", "EPL_PM", "E_OZONE", "EPL_OZONE",
+    "E_PM", "EPL_PM", "E_OZONE", "EPL_OZONE", "E_DSLPM", "EPL_DSLPM",
     "E_HOUBDN", "EPL_HOUBDN", "E_HOUAGE", "EPL_HOUAGE",
     "E_DISABL", "EPL_DISABL", "E_MINRTY", "EPL_MINRTY", "E_POV200", "EPL_POV200",
     "RPL_SVM", "RPL_EJI", "RPL_EJI_CBM",
@@ -118,7 +119,7 @@ SVI_FIELDS = ["FIPS", "LOCATION", "E_TOTPOP", "RPL_THEMES", "EPL_HBURD", "EPL_CR
 
 def query(base, layer, where, fields, geometry=False):
     params = {"where": where, "outFields": ",".join(fields), "returnGeometry": "true" if geometry else "false",
-              "f": "json", "resultRecordCount": "5000"}
+              "f": "json", "resultRecordCount": "10000"}
     if geometry:
         params.update({"outSR": "4326", "geometryPrecision": "5", "maxAllowableOffset": "0.0002"})
     url = f"{base}/{layer}/query?" + urllib.parse.urlencode(params)
@@ -185,6 +186,28 @@ def fetch():
         (out / "zcta-tract-philadelphia.csv").write_text("zcta,tract,land_area_part\n" + "\n".join(sorted(keep)) + "\n")
         log(f"saved {len(keep)} ZCTA-tract pairs")
     try_step("fetch zcta", zcta)
+
+    # National rows (no geometry, few fields) so every component can be ranked
+    # against all U.S. tracts. Saved to data/raw/national/, which is not committed.
+    nat = RAW / "national"
+    nat.mkdir(exist_ok=True)
+    eji_nat = ["GEOID", "E_TOTPOP", "EPL_NEHD", "EPL_HOUAGE", "EPL_RFLD", "EPL_CFLD", "E_PM", "EPL_PM", "EPL_OZONE", "EPL_DSLPM"]
+    svi_nat = ["FIPS", "E_TOTPOP", "RPL_THEMES", "EPL_HBURD", "EPL_CROWD"]
+
+    def national(name, base, layer, field, fields):
+        rows = []
+        for st in STATES:
+            feats = query(base, layer, f"{field}='{st}'", fields)
+            rows += [f["attributes"] for f in feats]
+        if len(rows) < 70000:
+            raise RuntimeError(f"only {len(rows)} national {name} rows")
+        with (nat / f"{name}-us.csv").open("w", newline="") as fh:
+            import csv
+            w = csv.DictWriter(fh, fieldnames=fields)
+            w.writeheader(); w.writerows(rows)
+        log(f"saved {len(rows)} national {name} rows")
+    try_step("fetch national eji", lambda: national("eji2024", SERVICES["eji2024"], 0, "STATEFP", eji_nat))
+    try_step("fetch national svi", lambda: national("svi2022", SERVICES["svi2022"], 2, "ST", svi_nat))
 
 
 if __name__ == "__main__":

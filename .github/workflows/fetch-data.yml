@@ -26,6 +26,8 @@ jobs:
           python-version: "3.12"
       - name: Fetch
         run: python scripts/fetch_sources.py fetch
+      - name: Build scores
+        run: python scripts/build_scores.py 2>&1 | tee -a data/raw/fetch-log.txt
       - name: Commit results and log
         if: always()
         run: |
