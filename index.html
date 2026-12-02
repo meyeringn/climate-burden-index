@@ -2,8 +2,15 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Climate Burden Index</title>
+  <meta name="description" content="Look up the cumulative climate burden of every Philadelphia census tract, built from CDC/ATSDR environmental justice and social vulnerability data. Open, reproducible, and free." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://meyeringn.github.io/climate-burden-index/" />
+  <meta property="og:title" content="Climate Burden Index" />
+  <meta property="og:description" content="Look up the cumulative climate burden of every Philadelphia census tract, built from CDC/ATSDR environmental justice and social vulnerability data. Open, reproducible, and free." />
+  <meta name="twitter:card" content="summary" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,600;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet" />
@@ -701,8 +708,8 @@
     <ul class="nav-links">
       <li><a href="#lookup">Lookup</a></li>
       <li><a href="#methodology">Methodology</a></li>
-      <li><a href="https://github.com/meyeringn/climate-burden-index" target="_blank">GitHub</a></li>
-      <li><a href="https://github.com/meyeringn/climate-burden-index/blob/main/policy-uses.md" target="_blank">Policy Uses</a></li>
+      <li><a href="https://github.com/meyeringn/climate-burden-index" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="https://github.com/meyeringn/climate-burden-index/blob/main/policy-uses.md" target="_blank" rel="noopener">Policy Uses</a></li>
     </ul>
   </nav>
 
@@ -714,7 +721,7 @@
     </p>
     <div class="hero-ctas">
       <a href="#lookup" class="btn btn-primary">Look Up Your Neighborhood</a>
-      <a href="https://github.com/meyeringn/climate-burden-index" target="_blank" class="btn btn-ghost">View on GitHub</a>
+      <a href="https://github.com/meyeringn/climate-burden-index" target="_blank" class="btn btn-ghost" rel="noopener">View on GitHub</a>
     </div>
   </div>
 
@@ -737,6 +744,7 @@
     </div>
   </div>
 </header>
+<main id="main">
 
 <!-- ── TICKER ── -->
 <div class="ticker-wrapper" id="ticker">
@@ -795,7 +803,7 @@
     <p>
       Every weight decision and variable selection reflects that baseline. The Social Vulnerability Index is weighted highest because adaptive capacity — the ability to prepare, respond, and recover — determines outcomes more than physical exposure alone.
     </p>
-    <a href="https://github.com/meyeringn/climate-burden-index/blob/main/methodology.md" target="_blank" class="btn btn-ghost" style="margin-top: 1rem;">
+    <a href="https://github.com/meyeringn/climate-burden-index/blob/main/methodology.md" target="_blank" class="btn btn-ghost" style="margin-top: 1rem;" rel="noopener">
       Read Full Methodology →
     </a>
   </div>
@@ -843,7 +851,7 @@
       <p style="font-size: 0.9rem; color: var(--muted); line-height: 1.7;">
         <span id="audit-text">In Philadelphia, tracts with more Disabled residents, more residents of color and more low-income households score higher — documenting real-world disparities, not methodological artifacts.</span>
         These audits run as automated tests every time the data is rebuilt.
-        <a href="https://github.com/meyeringn/climate-burden-index/blob/main/tests/test_scores.py" target="_blank" style="color: var(--text); text-decoration: underline;">View the audit tests →</a>
+        <a href="https://github.com/meyeringn/climate-burden-index/blob/main/tests/test_scores.py" target="_blank" style="color: var(--text); text-decoration: underline;" rel="noopener">View the audit tests →</a>
       </p>
     </div>
   </div>
@@ -898,18 +906,20 @@
     <p>
       Every methodology decision is documented and open to critique. If you disagree with a decision, open an issue. That is the point of open source.
     </p>
-    <a href="https://github.com/meyeringn/climate-burden-index/blob/main/about-the-author.md" target="_blank" class="btn btn-ghost" style="margin-top: 1.5rem;">Read About the Author →</a>
+    <a href="https://github.com/meyeringn/climate-burden-index/blob/main/about-the-author.md" target="_blank" class="btn btn-ghost" style="margin-top: 1.5rem;" rel="noopener">Read About the Author →</a>
   </div>
 </section>
 
+</main>
+
 <!-- ── FOOTER ── -->
 <footer>
-  <p>Climate Burden Index v1.0 · Built in Philadelphia · <a href="https://github.com/meyeringn/climate-burden-index" target="_blank">github.com/meyeringn/climate-burden-index</a></p>
+  <p>Climate Burden Index v1.0 · Built in Philadelphia · <a href="https://github.com/meyeringn/climate-burden-index" target="_blank" rel="noopener">github.com/meyeringn/climate-burden-index</a></p>
   <ul class="footer-links">
-    <li><a href="https://github.com/meyeringn/climate-burden-index/blob/main/methodology.md" target="_blank">Methodology</a></li>
-    <li><a href="https://github.com/meyeringn/climate-burden-index/blob/main/data-sources.md" target="_blank">Data Sources</a></li>
-    <li><a href="https://github.com/meyeringn/climate-burden-index/blob/main/contributing.md" target="_blank">Contribute</a></li>
-    <li><a href="https://github.com/meyeringn" target="_blank">GitHub</a></li>
+    <li><a href="https://github.com/meyeringn/climate-burden-index/blob/main/methodology.md" target="_blank" rel="noopener">Methodology</a></li>
+    <li><a href="https://github.com/meyeringn/climate-burden-index/blob/main/data-sources.md" target="_blank" rel="noopener">Data Sources</a></li>
+    <li><a href="https://github.com/meyeringn/climate-burden-index/blob/main/contributing.md" target="_blank" rel="noopener">Contribute</a></li>
+    <li><a href="https://github.com/meyeringn" target="_blank" rel="noopener">GitHub</a></li>
   </ul>
 </footer>
 

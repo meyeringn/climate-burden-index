@@ -1,1 +1,19 @@
 data/raw/national/
+
+# Added for best-practice hygiene
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+node_modules/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.env
+.env.*
+!.env.example
+CLAUDE.local.md
+.claude/settings.local.json
+shots/
+shots-live/
+test-results/
