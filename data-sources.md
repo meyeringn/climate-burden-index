@@ -78,3 +78,7 @@ FEMA's National Risk Index download server refused requests from the build machi
 - **Urban heat island intensity.** Extreme heat days come from county-scale climate data, so heat exposure varies little within Philadelphia. The City's Heat Vulnerability Index or satellite land-surface temperature would capture block-to-block differences, but neither is national.
 - **Mapped floodplain share.** The share of each tract inside FEMA's Special Flood Hazard Area would sharpen the flood component.
 - **Tree canopy, drinking water quality, wildfire smoke transport.**
+
+## License note
+
+The federal datasets listed on this page are in the public domain. The methodology, composite scoring pipeline, and documentation in this repository are original work, covered by the [MIT License](LICENSE).
