@@ -5,7 +5,7 @@
 
 ### for U.S. Census tracts — starting with every tract in Philadelphia. Open, reproducible, and built to be used.
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](license.txt)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Data: Federal Public Domain](https://img.shields.io/badge/Data-Federal%20Public%20Domain-green.svg)](data-sources.md)
 [![Methodology: Open](https://img.shields.io/badge/Methodology-Fully%20Documented-orange.svg)](methodology.md)
 [![Python 3.8+](https://img.shields.io/badge/Python-3.8%2B-blue.svg)](notebooks/)
