@@ -10,7 +10,11 @@
   <meta property="og:url" content="https://meyeringn.github.io/climate-burden-index/" />
   <meta property="og:title" content="Climate Burden Index" />
   <meta property="og:description" content="Look up the cumulative climate burden of every Philadelphia census tract, built from CDC/ATSDR environmental justice and social vulnerability data. Open, reproducible, and free." />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://meyeringn.github.io/climate-burden-index/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Share card for the Climate Burden Index: one open score for all 388 Philadelphia census tracts with residents. A bar splits the tracts into tiers: Critical 135, High 152, Elevated 47, Moderate 36, Lower 18." />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,600;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet" />
@@ -36,6 +40,10 @@
     }
 
     html { scroll-behavior: smooth; }
+
+    .skip-link { position: absolute; left: 1rem; top: -4rem; z-index: 1000; padding: .7rem 1rem; border-radius: 6px;
+                 background: var(--elevated); color: #0a0c0f; font-family: var(--mono); font-weight: 500; text-decoration: none; }
+    .skip-link:focus { top: 1rem; outline: 3px solid var(--text); outline-offset: 2px; }
 
     html, body { overflow-x: clip; }
     #result-card table th, #result-card table td { padding: 0.55rem 0.75rem 0.55rem 0; vertical-align: middle; }
@@ -697,6 +705,7 @@
   </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to the lookup</a>
 
 <!-- ── HEADER ── -->
 <header>
@@ -744,7 +753,7 @@
     </div>
   </div>
 </header>
-<main id="main">
+<main id="main" tabindex="-1" style="outline:none">
 
 <!-- ── TICKER ── -->
 <div class="ticker-wrapper" id="ticker">
