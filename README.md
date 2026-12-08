@@ -15,6 +15,8 @@
 
 </div>
 
+[![Share card for the Climate Burden Index: one open score for all 388 Philadelphia census tracts with residents, split into five burden tiers.](og-image.png)](https://meyeringn.github.io/climate-burden-index/)
+
 -----
 
 > **Status (v1.1, November 2026):** real scores for all 388 Philadelphia census tracts with residents, each ranked against 82,744 U.S. tracts. Built from CDC/ATSDR EJI 2024 and SVI 2022 by an automated pipeline that refreshes every quarter. Other cities are next.
