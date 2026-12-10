@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use the Climate Burden Index or its scores, please cite it as below."
+title: "Climate Burden Index: Cumulative Climate Vulnerability for U.S. Census Tracts (Philadelphia)"
+abstract: "A composite equity score of cumulative climate vulnerability for every Philadelphia census tract with residents, each ranked against U.S. census tracts nationally. Built from CDC/ATSDR Environmental Justice Index 2024 and Social Vulnerability Index 2022 by an open, reproducible pipeline."
+authors:
+  - family-names: Meyering
+    given-names: Nico
+type: software
+version: "1.1"
+license: MIT
+url: "https://meyeringn.github.io/climate-burden-index/"
+repository-code: "https://github.com/meyeringn/climate-burden-index"
+keywords:
+  - climate equity
+  - climate vulnerability
+  - environmental justice
+  - disability justice
+  - census tracts
+  - Philadelphia
