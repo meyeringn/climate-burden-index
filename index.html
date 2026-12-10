@@ -33,7 +33,8 @@
       --lower:      #4a5568;
       --text:       #e8eaf0;
       --muted:      #7a8394;
-      --accent:     #e63946;
+      --accent:     #ec4452; /* text on dark: 4.9:1 on --surface (WCAG AA) */
+      --accent-fill: #c8303c; /* button fill behind white text: 5.3:1 */
       --mono:       'DM Mono', monospace;
       --display:    'Bebas Neue', sans-serif;
       --serif:      'Newsreader', serif;
@@ -204,8 +205,8 @@
     }
 
     .btn-primary {
-      background: var(--accent);
-      border-color: var(--accent);
+      background: var(--accent-fill);
+      border-color: var(--accent-fill);
       color: #fff;
     }
 
@@ -318,7 +319,7 @@
     .lookup-input:focus { background: #161820; }
 
     .lookup-btn {
-      background: var(--accent);
+      background: var(--accent-fill);
       border: none;
       color: white;
       font-family: var(--mono);
@@ -555,7 +556,7 @@
     .tier-cell.high      .tier-range { color: var(--high); }
     .tier-cell.elevated  .tier-range { color: var(--elevated); }
     .tier-cell.moderate  .tier-range { color: var(--moderate); }
-    .tier-cell.lower     .tier-range { color: var(--lower); }
+    .tier-cell.lower     .tier-range { color: var(--muted); } /* --lower is 2.5:1 on --surface; --muted keeps the grey at 4.9:1 */
 
     .tier-name {
       font-family: var(--mono);
