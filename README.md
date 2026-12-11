@@ -1,11 +1,12 @@
 
 # 🌡️ Climate Burden Index
 
+[![Tests](https://github.com/meyeringn/climate-burden-index/actions/workflows/tests.yml/badge.svg)](https://github.com/meyeringn/climate-burden-index/actions/workflows/tests.yml) [![Accessibility check](https://github.com/meyeringn/climate-burden-index/actions/workflows/accessibility.yml/badge.svg)](https://github.com/meyeringn/climate-burden-index/actions/workflows/accessibility.yml) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/meyeringn/climate-burden-index/badge)](https://scorecard.dev/viewer/?uri=github.com/meyeringn/climate-burden-index) [![License](https://img.shields.io/github/license/meyeringn/climate-burden-index)](LICENSE) [![Latest release](https://img.shields.io/github/v/release/meyeringn/climate-burden-index?label=release)](https://github.com/meyeringn/climate-burden-index/releases/latest)
+
 ### A composite equity score measuring cumulative climate vulnerability
 
 ### for U.S. Census tracts — starting with every tract in Philadelphia. Open, reproducible, and built to be used.
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Data: Federal Public Domain](https://img.shields.io/badge/Data-Federal%20Public%20Domain-green.svg)](data-sources.md)
 [![Methodology: Open](https://img.shields.io/badge/Methodology-Fully%20Documented-orange.svg)](methodology.md)
 [![Python 3.8+](https://img.shields.io/badge/Python-3.8%2B-blue.svg)](notebooks/)
