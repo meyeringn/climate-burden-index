@@ -1,6 +1,8 @@
 
 # 🌡️ Climate Burden Index
 
+> **This repository has moved and is archived (December 2026).** The Climate Burden Index now lives in [`dcvi/burden`](https://github.com/meyeringn/dcvi/tree/main/burden), and the lookup is at [meyeringn.github.io/dcvi/burden](https://meyeringn.github.io/dcvi/burden/). Quarterly updates happen there. The files here, including `data/cbi-philadelphia.json`, are a December 2026 snapshot and won't be updated.
+
 [![Tests](https://github.com/meyeringn/climate-burden-index/actions/workflows/tests.yml/badge.svg)](https://github.com/meyeringn/climate-burden-index/actions/workflows/tests.yml) [![Accessibility check](https://github.com/meyeringn/climate-burden-index/actions/workflows/accessibility.yml/badge.svg)](https://github.com/meyeringn/climate-burden-index/actions/workflows/accessibility.yml) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/meyeringn/climate-burden-index/badge)](https://scorecard.dev/viewer/?uri=github.com/meyeringn/climate-burden-index) [![License](https://img.shields.io/github/license/meyeringn/climate-burden-index)](LICENSE) [![Latest release](https://img.shields.io/github/v/release/meyeringn/climate-burden-index?label=release)](https://github.com/meyeringn/climate-burden-index/releases/latest)
 
 ### A composite equity score measuring cumulative climate vulnerability
